@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WalterAlpire</title>
+
+    <link rel="stylesheet" href="vista/assets/bootstrap/css/bootstrap.min.css">
+    <script src="vista/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+
+    <style>
+        /* Encabezados verticales */
+        .vertical-header {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            text-align: center;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Estilos para la tabla */
+        .custom-table {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        .custom-table th, .custom-table td {
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .custom-table thead {
+         
+        }
+
+        .custom-table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .subject-header {
+            background-color: #f1f1f1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-3">Tabla de Calificaciones</h2>
+
+        <div class="table-responsive">
+            <table class="table custom-table text-center">
+                <thead>
+                    <tr>
+                        <th class="subject-header">Materia</th>
+                        <th class="vertical-header">Primer Trimestre</th>
+                        <th class="vertical-header">Segundo Trimestre</th>
+                        <th class="vertical-header">Tercer Trimestre</th>
+                        <th class="vertical-header">Promedio Final</th>
+                        <th class="subject-header">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="subject-header">Matemáticas</td>
+                        <td>15</td>
+                        <td>10</td>
+                        <td>60</td>
+                        <td>52</td>
+                        <td class="text-danger">Reprobado</td>
+                    </tr>
+                    <tr>
+                        <td class="subject-header">Lenguaje</td>
+                        <td>15</td>
+                        <td>10</td>
+                        <td>60</td>
+                        <td>52</td>
+                        <td class="text-danger">Reprobado</td>
+                    </tr>
+                    <tr>
+                        <td class="subject-header">Computación</td>
+                        <td>15</td>
+                        <td>10</td>
+                        <td>60</td>
+                        <td>52</td>
+                        <td class="text-danger">Reprobado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

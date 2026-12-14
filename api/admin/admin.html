@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WalterAlpire</title>
+  <link rel="icon" type="image/png" href="../../api/res/logo1.png">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Asegúrate de incluir SheetJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- PFDS !-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+<script src="../../api/utils/pdfUtils.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+    <script src="admin.js"></script>
+
+ 
+
+
+
+</head>
+ 
+<body class="bg-white text-dark " id="C1">
+
+</body>
+<script>
+    cargaradministrador();
+</script>
+
+<style type="text/css">
+
+
+#tabla-inscripciones-body tr:hover {
+  background-color: #c9f7c5 !important; /* Verde clarito */
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* 🌱 Fila seleccionada */
+#tabla-inscripciones-body tr.selected {
+  background-color: #aef0a3 !important; /* Verde más fuerte */
+}
+.selected {
+  background-color: #d1e7dd !important;
+  transition: background-color 0.3s ease;
+}
+
+
+
+
+.menu-izquierdo-celeste {
+  position: relative;
+  z-index: 9999; /* asegura que esté al frente de todo */
+}
+
+    .card{
+         /* border: 0.1px solid #0d6efd;*/
+
+  color: #212529;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  resize: vertical;
+box-shadow: inset 0 0 5px rgba(13, 110, 253, 0.3);
+
+    }
+
+.imagen-estudiante {
+  float: right;
+
+
+  margin-top: -670px;
+  margin-right: 50px;
+}
+
+    .imagen-maestro {
+    margin-top: 150px; /* Para que no quede tapado por el navbar */
+    margin-left: -60px; /* Mueve la imagen un poco a la izquierda */
+}
+    /* Menú lateral */
+    .titulo-bienvenida {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 100px; /* Ajusta para que no quede oculto */
+    padding-left: 0px; /* Asegura que no se junte con el borde */
+}
+ .menu-lateral {
+    width: 80px;
+    transition: width 0.3s ease-in-out;
+    overflow: hidden;
+    white-space: nowrap;
+    position: fixed;
+   
+}
+
+/* Oculta el submenú por defecto */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    list-style: none;
+    padding-left: 15px; /* sangría para diferenciar */
+    padding: -6px; /* sangría para diferenciar */
+
+    margin: 0;
+}
+
+/* Al pasar el mouse sobre el contenedor se expande */
+.submenu-container:hover .submenu {
+    max-height: 500px; /* suficiente para mostrar todos los items */
+}
+
+/* Ajustar diseño para que parezca parte del menú */
+.submenu a {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    text-decoration: none;
+}
+
+.submenu a img {
+    width: 20px;
+    margin-right: 8px;
+}
+
+
+
+
+
+:root {
+  --menu-cerrado: 80px;
+  --menu-abierto: 200px;
+}
+
+.menu-lateral {
+  width: var(--menu-cerrado);
+  transition: width 0.3s ease-in-out;
+  background: linear-gradient(180deg, #020617, #0a2540);
+  color: #e2e8f0;
+  border-right: 1px solid rgba(56, 189, 248, 0.15);
+}
+.contenido {
+  margin-left: var(--menu-cerrado);
+  transition: margin-left 0.3s ease-in-out;
+}
+
+.navbar-superior {
+  position: fixed;
+  top: 0;
+  left: var(--menu-cerrado);
+  right: 0;
+  z-index: 120;
+
+  transition: left 0.3s ease-in-out;
+
+
+ background: linear-gradient(135deg, #0f172a, #020617);
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+
+
+}
+
+
+.menu-lateral img {
+  width: 20px;
+  margin-right: 8px;
+  filter: brightness(1.3);
+}
+
+
+@media (min-width: 992px) {
+
+  .menu-lateral:hover {
+    width: var(--menu-abierto);
+  }
+
+  .menu-lateral:hover + .contenido {
+    margin-left: var(--menu-abierto);
+  }
+
+  .menu-lateral:hover + .contenido .navbar-superior {
+    left: var(--menu-abierto);
+  }
+
+  .nav-item .nav-link span {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56,189,248,0.6);
+  }
+
+  .menu-lateral:hover .nav-item .nav-link span {
+    opacity: 1;
+  }
+}
+@media (max-width: 991px) {
+
+  .menu-lateral {
+    display: none;
+  }
+
+  .contenido {
+    margin-left: 0;
+  }
+
+  .navbar-superior {
+    left: 0;
+  }
+}
+
+
+
+
+
+
+    /* 🚨 Se eliminó el margin-left en .contenido para que NO SE MUEVA */
+    .contenido {
+        padding-left: 80px; /* Asegura espacio sin moverse */
+    }
+
+    /* Asegurar que el contenido se mantiene fijo */
+    .contenido-fijo {
+        position: relative;
+        left: 0;
+        transition: none;
+    }
+@media (min-width: 992px) {
+
+    /* Estilo de los enlaces */
+    .nav-item .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+    }
+    .nav-link-pq {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+color: #38bdf8;
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+    }
+
+   .desplegable{
+        display: flex;
+        align-items: center;
+        padding: 10px;
+     
+
+        transform: scale(1.1);
+        
+        transition: all 0.3s ease-in-out;
+    }
+    .nav-item .nav-link:hover {
+        background: linear-gradient(90deg, #ff8c00, #ff0080);
+        color: white !important;
+        transform: scale(1.1);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+         .nav-link-pq:hover {
+        background: linear-gradient(90deg, #ff8c00, #ff0080);
+        color: white !important;
+        transform: scale(1.0);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-link-pq img {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    /* Iconos */
+    .nav-item .nav-link img {
+        width: 30px;
+        height: 30px;
+        margin-right: 10px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .nav-item .nav-link:hover img {
+        transform: rotate(10deg) scale(1.2);
+    }
+     .nav-link-pq:hover img {
+        transform: rotate(10deg) scale(1.2);
+    }
+}
+
+
+@media (max-width: 991px) {
+
+  /* TÍTULO OFFCANVAS */
+  .offcanvas-title-modern {
+    color: #5ad3ff;
+    font-weight: 500;
+    font-size: 1.6rem;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 8px rgba(90, 211, 255, 0.6);
+  }
+
+  /* LINKS OFFCANVAS */
+  .nav-link-canvas {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link-canvas::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0%;
+    height: 2px;
+    background: cyan;
+    transition: width 0.3s ease-in-out;
+  }
+
+  .nav-link-canvas:hover::after {
+    width: 100%;
+  }
+
+  .nav-link-canvas:hover {
+    transform: translateY(-2px);
+    color: cyan !important;
+  }
+}
+
+    /* Configuración general */
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: radial-gradient(circle at top, #0a2540 0%, #020617 80%);
+  color: #e2e8f0;
+  min-height: 100vh;
+  margin: 0;
+}
+
+
+    @font-face {
+        font-family: 'TheStudentsTeacher';
+        src: url('../../api/res/Coolvetica Rg.otf') format('truetype');
+    }
+       @font-face {
+        font-family: 'TheStudentsTeacher1';
+        src: url('../../api/res/CreatoDisplay-Medium.otf') format('truetype');
+    }
+
+
+
+    
+</style>
+</html>

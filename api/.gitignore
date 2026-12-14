@@ -1,0 +1,44 @@
+# Archivos de configuración y seguridad
+.env
+.env.*
+!.env.example
+config.local.php
+secrets/
+*.pem
+*.key
+
+# Archivos temporales
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Dependencias
+node_modules/
+vendor/
+
+# Archivos generados
+dist/
+build/
+coverage/
+
+# Configuración de editores
+.vscode/
+.idea/
+
+# Archivos de sistema
+desktop.ini
+
+# Copias de seguridad de bases de datos
+*.sql~
+*.bak.sql
+*.dump
+*.zip
+*.rar
+
+# Archivos temporales de XAMPP
+tmp/
+cache/

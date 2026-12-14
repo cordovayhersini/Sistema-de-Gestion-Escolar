@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WalterAlpire</title>
+  <link rel="icon" type="image/png" href="api/res/logo1.png">
+
+    <link rel="stylesheet" href="vista/assets/bootstrap/css/bootstrap.min.css">
+
+    <script src="vista/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Asegúrate de incluir SheetJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- PFDS !-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+<script src="api/utils/pdfUtils.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top glassy-blue rounded-bottom-3 shadow-sm" style="height:5rem">
+  <div class="container d-flex align-items-center">
+    <div class="logo-container">
+      <a class="navbar-brand" href="index.html">
+        <img src="api/res/logo1.png" alt="Logo" class="logo" style="height:4.8rem;">
+      </a>
+    </div>
+
+    <!-- Menú grande -->
+    <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-3">
+        <li class="nav-item"><a class="nav-link text-white " href="inicio.html" style="font-size: 1.2rem;">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link text-white " href="#" style="font-size: 1.2rem;">Novedades</a></li>
+        <li class="nav-item"><a class="nav-link text-white " href="#" style="font-size: 1.2rem;">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link text-white " href="#" style="font-size: 1.2rem;">Comunicados</a></li>
+      </ul>
+    </div>
+
+
+
+    <!-- Botón menú -->
+    <button class="navbar-toggler d-lg-none border-0 bg-info rounded-circle p-2" type="button" 
+      data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+   <div class="offcanvas offcanvas-start glassy-blue rounded-end-5" tabindex="-1" id="navbarOffcanvas">
+  <div class="offcanvas-header flex-column text-center border-bottom border-info-subtle">
+    <h5 class="offcanvas-title-modern">Menú Principal</h5>
+    <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3 mt-2" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column justify-content-between">
+    <ul class="navbar-nav fs-5">
+      <li class="nav-item mb-2">
+        <a class="nav-link d-flex align-items-center gap-3 off-link2" href="inicio.html">
+          <i class="bi bi-stars"></i> <span>Inicio</span>
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link d-flex align-items-center gap-3 off-link2" href="#">
+          <i class="bi bi-stars text-light"></i> <span>Novedades</span>
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link d-flex align-items-center gap-3 off-link2" href="#">
+          <i class="bi bi-people-fill"></i> <span>Nosotros</span>
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link d-flex align-items-center gap-3 off-link2" href="#">
+          <i class="bi bi-megaphone-fill"></i> <span>Comunicados</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="offcanvas-footer text-center mt-4">
+      <img src="api/res/logo1.png" alt="Logo" class="offcanvas-logo mb-2">
+      <h6 class="text-info fw-semibold mb-1">Unidad Educativa</h6>
+      <p class="small text-secondary mb-0">Walter Alpire Durán</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="container text-center">
+
+  <div class="admin-card mx-auto" style="max-width: 480px;">
+    
+    <h2 class="glow-text mb-2">⚠ ADMIN CORE</h2>
+    <p class="code-line mb-3">Cord_va Secure System Panel</p>
+
+    <div class="mb-3">
+      <input type="password" id="adminPass" class="form-control bg-black text-info border-info text-center" placeholder="Ingrese Clave Maestra">
+    </div>
+
+    <button onclick="validarAdmin()" class="btn btn-outline-info w-100 fw-bold">
+      🔐 ACCEDER AL NÚCLEO
+    </button>
+
+    <div id="msg" class="mt-3"></div>
+
+    <hr class="border-info my-4">
+
+    <!-- Mascota + Marca -->
+    <div class="d-flex flex-column align-items-center">
+      <img src="api/res/cloudy_png.png" class="mascota mb-2">
+      <strong class="text-info">Cord_va</strong>
+      <small class="text-secondary">Desarrollo web y sistemas</small>
+    </div>
+
+  </div>
+
+</div>
+
+  <div class="d-flex align-items-center gap-2 footer-card-section">
+      <img src="api/res/cloudy_png.png" alt="Mascota Cord_va" class="footer-card-mascot" style="height  :6rem;">
+      <div>
+
+<style>
+
+.offcanvas-title-modern {
+  color: #5ad3ff;
+  font-weight: 500;
+  font-size: 1.6rem;
+  text-align: center;
+  letter-spacing: 1px;
+  margin-top: 20px; /* ⬅️ aumentado para bajarlo un poco */
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(90, 211, 255, 0.6);
+}
+
+     .nav-link-canvas {
+  transition: all 0.3s ease;
+  position: relative;
+
+}
+ .nav-link-canvas::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 0%;
+  height: 2px;
+  background: cyan;
+  transition: width 0.3s ease-in-out;
+}
+ .nav-link-canvas:hover::after {
+  width: 100%;
+}
+ .nav-link-canvas:hover {
+  transform: translateY(-2px);
+  color: cyan !important;
+}
+/* ===================== */
+/* OFFCANVAS CELESTE CON VIDRIO */
+/* ===================== */
+.glassy-blue {
+  background: rgba(21, 115, 183, 0.75);
+
+}
+
+/* ===================== */
+/* TÍTULO                */
+/* ===================== */
+
+/* ===================== */
+/* LINKS E ÍCONOS        */
+/* ===================== */
+
+
+
+/* ===================== */
+/* FOOTER Y LOGO         */
+/* ===================== */
+.offcanvas-footer {
+  border-top: 1px solid rgba(90, 211, 255, 0.3);
+  padding-top: 1rem;
+}
+.text-celeste {
+  color: #5ad3ff !important;
+}
+.offcanvas-logo {
+  width: 85px;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(90, 211, 255, 0.6));
+  animation: celesteGlow 3s infinite alternate;
+}
+.offcanvas-logo:hover {
+  transform: scale(1.05);
+
+}
+
+/* Quita borde blanco del botón cerrar */
+.btn-close-white {
+  filter: invert(1) brightness(200%);
+}
+
+
+
+/* ===================== */
+/* HERO SECTION          */
+/* ===================== */
+.hero-section {
+  height: 100vh;
+  background: url("api/res/001.jpg") center/cover no-repeat;
+  position: relative;
+}
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+.animate-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease forwards;
+}
+.animate-fade-delay {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease forwards 0.5s;
+}
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+/* ===================== */
+/* NAVBAR                */
+/* ===================== */
+.navbar {
+
+  backdrop-filter: blur(10px);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.navbar.scrolled {
+  background-color: rgba(13,202,240,0.95);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.navbar-nav .nav-link {
+  transition: all 0.3s ease;
+  position: relative;
+}
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 0%;
+  height: 2px;
+  background: cyan;
+  transition: width 0.3s ease-in-out;
+}
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+.navbar-nav .nav-link:hover {
+  transform: translateY(-2px);
+  color: cyan !important;
+}
+
+/* ===================== */
+/* BOTÓN CONOCE MÁS      */
+/* ===================== */
+.conocer-btn {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
+  transition: all 0.4s ease-in-out;
+}
+.conocer-btn:hover {
+  background: cyan;
+  color: black;
+  box-shadow: 0 0 15px cyan, 0 0 30px rgba(0,255,255,0.4);
+  transform: scale(1.05);
+}
+
+/* ===================== */
+/* VALORES (CARDS)       */
+/* ===================== */
+.valor-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+
+.valor-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.valor-card h4 {
+  font-family: 'TheStudentsTeacher', sans-serif;
+}
+
+
+/* ===================== */
+/* GENERAL               */
+/* ===================== */
+body {
+  font-family: 'TheStudentsTeacher', sans-serif;
+  background: radial-gradient(circle, #ffffff 60%, #e7e7ea 100%);
+}
+.logo { max-width: 150px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3)); }
+.logo:hover { transform: scale(1.05); }
+
+/* Custom font */
+@font-face {
+  font-family: 'TheStudentsTeacher';
+  src: url('api/res/Coolvetica Rg.otf') format('truetype');
+}
+
+ 
+
+
+</style>
+
+
+
+
+</body>
+</html>

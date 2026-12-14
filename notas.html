@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WalterAlpire</title>
+    
+    <link rel="stylesheet" href="vista/assets/bootstrap/css/bootstrap.min.css">
+    <script src="vista/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+
+</head>
+<body class="bg-white text-dark " id="C1">
+    
+</body>
+
+<script>
+    notasest();  
+</script>
+<style type="text/css">
+    .imagen-maestro {
+    margin-top: 150px; /* Para que no quede tapado por el navbar */
+    margin-left: -60px; /* Mueve la imagen un poco a la izquierda */
+}
+    /* Menú lateral */
+    .titulo-bienvenida {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 100px; /* Ajusta para que no quede oculto */
+    padding-left: 0px; /* Asegura que no se junte con el borde */
+}
+ .menu-lateral {
+    width: 80px;
+    transition: width 0.3s ease-in-out;
+    overflow: hidden;
+    white-space: nowrap;
+    position: fixed;
+   
+}
+
+.menu-lateral:hover {
+    width: 200px;
+
+}
+.menu-lateral:hover + .contenido{
+        margin-left: 200px;
+                transition: margin-left 0.3s ease-in-out;
+
+    }
+
+/* Configuración para pantallas pequeñas */
+
+.contenido
+{
+    margin-left:80px;
+        transition: margin-left 0.3s ease-in-out;
+
+}
+
+
+
+@media (max-width: 780px) {
+    .menu-lateral {
+        width: 80px;
+    }
+
+    .menu-lateral:hover {
+        width: 800px;
+    }
+
+    .menu-lateral:hover + .contenido .navbar-superior {
+        left: 1000px;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .menu-lateral {
+        width: 80px;
+    }
+
+    .menu-lateral:hover {
+        width: 200px;
+    }
+
+    .menu-lateral:hover + .contenido .navbar-superior {
+        left: 1000px;
+    }
+}
+
+/* Configuración para pantallas pequeñas */
+
+    .nav-item .nav-link span {
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .menu-lateral:hover .nav-item .nav-link span {
+        opacity: 1;
+    }
+
+    /* Navbar superior */
+    .navbar-superior {
+        position: fixed;
+        top: 0;
+        left: 80px;
+        right: 0;
+        z-index: 120;
+        transition: left 0.3s ease-in-out;
+    }
+
+    /* Cuando el menú se expande, mueve el navbar */
+    .menu-lateral:hover + .contenido .navbar-superior {
+        left: 200px;
+    }
+
+    /* 🚨 Se eliminó el margin-left en .contenido para que NO SE MUEVA */
+    .contenido {
+        padding-left: 80px; /* Asegura espacio sin moverse */
+    }
+
+    /* Asegurar que el contenido se mantiene fijo */
+    .contenido-fijo {
+        position: relative;
+        left: 0;
+        transition: none;
+    }
+
+    /* Estilo de los enlaces */
+    .nav-item .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+    }
+
+   .desplegable{
+        display: flex;
+        align-items: center;
+        padding: 10px;
+     
+
+        transform: scale(1.1);
+        
+        transition: all 0.3s ease-in-out;
+    }
+    .nav-item .nav-link:hover {
+        background: linear-gradient(90deg, #ff8c00, #ff0080);
+        color: white !important;
+        transform: scale(1.1);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Iconos */
+    .nav-item .nav-link img {
+        width: 30px;
+        height: 30px;
+        margin-right: 10px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .nav-item .nav-link:hover img {
+        transform: rotate(10deg) scale(1.2);
+    }
+
+    /* Configuración general */
+    body {
+        font-family: 'TheStudentsTeacher', sans-serif;
+        background: radial-gradient(circle, rgba(255,255,255,1) 48%, rgba(201,201,204,1) 100%);
+    }
+
+    @font-face {
+        font-family: 'TheStudentsTeacher';
+        src: url('api/res/Coolvetica Rg.otf') format('truetype');
+    }
+</style>
+</html>
